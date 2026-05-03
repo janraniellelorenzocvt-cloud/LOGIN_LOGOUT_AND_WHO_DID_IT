@@ -1,0 +1,22 @@
+CREATE TABLE users (
+    user_id INT AUTO_INCREMENT PRIMARY KEY,
+    first_name VARCHAR(50) NOT NULL,
+    last_name VARCHAR(50) NOT NULL,
+    username VARCHAR(50) UNIQUE NOT NULL,
+    password VARCHAR(255) NOT NULL, 
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+ALTER TABLE categories 
+ADD COLUMN added_by INT, 
+ADD COLUMN last_updated_by INT, 
+ADD COLUMN last_updated DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+ADD FOREIGN KEY (added_by) REFERENCES users(user_id),
+ADD FOREIGN KEY (last_updated_by) REFERENCES users(user_id);
+
+ALTER TABLE tools 
+ADD COLUMN added_by INT,
+ADD COLUMN last_updated_by INT,
+ADD COLUMN last_updated DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+ADD FOREIGN KEY (added_by) REFERENCES users(user_id),
+ADD FOREIGN KEY (last_updated_by) REFERENCES users(user_id);
